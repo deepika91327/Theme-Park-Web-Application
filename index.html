@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wonderspin Park – Rides, Tickets & Plan Your Day</title>
+  <meta name="description" content="Wonderspin Park: explore rides, book tickets and plan your day." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#rides">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top">Wonderspin</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav id="navLinks" class="links" aria-label="Main">
+      <a href="#rides">Rides</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#plan">Plan your day</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-sun" href="#tickets">Buy tickets</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="status" id="openStatus" aria-live="polite">Checking today's hours…</p>
+        <h1>Hold on tight. Today is going to spin.</h1>
+        <p class="lead">Twenty-two rides, five shows and one very tall wheel. Pick your thrill level and plan the day in minutes.</p>
+        <div class="hero-cta">
+          <a class="btn btn-coral" href="#tickets">Buy tickets</a>
+          <a class="btn btn-ghost" href="#rides">Find a ride</a>
+        </div>
+      </div>
+      <div class="wheel-wrap" aria-hidden="true">
+        <svg id="wheel" viewBox="0 0 400 440" role="img">
+          <path class="stand" d="M200 220 L120 420 M200 220 L280 420 M90 420 H310" />
+          <g id="wheelSpin" class="spin">
+            <circle class="rim" cx="200" cy="220" r="150" />
+            <circle class="rim thin" cx="200" cy="220" r="95" />
+            <g id="spokes"></g>
+            <g id="cabins"></g>
+          </g>
+          <circle class="hub" cx="200" cy="220" r="14" />
+        </svg>
+      </div>
+    </section>
+
+    <section id="rides" class="section">
+      <h2>Choose your ride</h2>
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filter rides">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="thrill">Thrill</button>
+          <button class="chip" data-filter="family">Family</button>
+          <button class="chip" data-filter="kids">Little ones</button>
+        </div>
+        <label class="field inline">
+          <span>My height (cm)</span>
+          <input id="heightInput" type="number" min="50" max="220" placeholder="e.g. 130" />
+        </label>
+      </div>
+      <p id="rideCount" class="muted" aria-live="polite"></p>
+      <div id="rideGrid" class="ride-grid"></div>
+    </section>
+
+    <section id="tickets" class="section tickets">
+      <h2>Book your tickets</h2>
+      <div class="ticket-layout">
+        <form id="ticketForm" class="ticket-form" novalidate>
+          <label class="field">
+            <span>Visit date</span>
+            <input type="date" id="visitDate" required />
+            <small class="error" id="dateErr"></small>
+          </label>
+
+          <div class="counter-row" data-type="adult" data-price="1299">
+            <div><strong>Adult</strong><small>13 to 59 years · ₹1,299</small></div>
+            <div class="stepper">
+              <button type="button" aria-label="Remove adult" data-step="-1">−</button>
+              <output id="adultQty">0</output>
+              <button type="button" aria-label="Add adult" data-step="1">+</button>
+            </div>
+          </div>
+          <div class="counter-row" data-type="child" data-price="899">
+            <div><strong>Child</strong><small>3 to 12 years · ₹899</small></div>
+            <div class="stepper">
+              <button type="button" aria-label="Remove child" data-step="-1">−</button>
+              <output id="childQty">0</output>
+              <button type="button" aria-label="Add child" data-step="1">+</button>
+            </div>
+          </div>
+          <div class="counter-row" data-type="senior" data-price="799">
+            <div><strong>Senior</strong><small>60+ years · ₹799</small></div>
+            <div class="stepper">
+              <button type="button" aria-label="Remove senior" data-step="-1">−</button>
+              <output id="seniorQty">0</output>
+              <button type="button" aria-label="Add senior" data-step="1">+</button>
+            </div>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="fastPass" />
+            <span><strong>Add Fast Pass</strong> · skip the queue on every ride, ₹499 per person</span>
+          </label>
+
+          <label class="field">
+            <span>Email for your tickets</span>
+            <input type="email" id="email" placeholder="you@example.com" required />
+            <small class="error" id="emailErr"></small>
+          </label>
+
+          <small class="error" id="qtyErr"></small>
+          <button class="btn btn-coral wide" type="submit">Confirm booking</button>
+        </form>
+
+        <aside class="stub" aria-live="polite">
+          <h3>Your order</h3>
+          <dl id="summary">
+            <div><dt>Tickets</dt><dd id="sTickets">₹0</dd></div>
+            <div><dt>Fast Pass</dt><dd id="sFast">₹0</dd></div>
+            <div><dt>Weekend charge (10%)</dt><dd id="sWeekend">₹0</dd></div>
+            <div><dt>GST (18%)</dt><dd id="sTax">₹0</dd></div>
+          </dl>
+          <p class="total"><span>Total</span><strong id="sTotal">₹0</strong></p>
+          <p class="muted">Children under 3 enter free. No payment is taken in this demo.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="plan" class="section plan">
+      <div>
+        <h2>Park hours</h2>
+        <table class="hours">
+          <tbody>
+            <tr><th scope="row">Monday to Friday</th><td>10:00 am – 6:00 pm</td></tr>
+            <tr><th scope="row">Saturday and Sunday</th><td>9:00 am – 8:00 pm</td></tr>
+            <tr><th scope="row">Last entry</th><td>One hour before closing</td></tr>
+          </tbody>
+        </table>
+        <p class="muted">Gates, parking and the lost-and-found desk are all at the Main Plaza.</p>
+      </div>
+      <div>
+        <h2>Good to know</h2>
+        <div class="faq">
+          <details><summary>Can I bring my own food?</summary><p>Sealed snacks and water bottles are fine. Hot meals and glass bottles stay outside; lockers are near the gate.</p></details>
+          <details><summary>What if it rains?</summary><p>Most rides keep running in light rain. Rides paused for safety reopen as soon as the track is dry, and the app shows live status.</p></details>
+          <details><summary>Do you offer wheelchair access?</summary><p>Yes. All paths are step-free and 14 rides have accessible boarding. Ask at the Main Plaza for a ride guide.</p></details>
+          <details><summary>Can I change my ticket date?</summary><p>You can move your visit once, up to 24 hours before opening, at no cost.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Ask us anything</h2>
+      <form id="contactForm" class="contact-form" novalidate>
+        <label class="field"><span>Name</span><input id="cName" required /><small class="error"></small></label>
+        <label class="field"><span>Email</span><input id="cEmail" type="email" required /><small class="error"></small></label>
+        <label class="field full"><span>Message</span><textarea id="cMsg" rows="4" required></textarea><small class="error"></small></label>
+        <button class="btn btn-sun" type="submit">Send message</button>
+        <p id="contactOk" class="ok" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Wonderspin Park · 12 Carousel Road, Chennai</p>
+    <p class="muted">A demo project built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <dialog id="confirmDialog">
+    <div class="stub-card">
+      <h3>You're booked!</h3>
+      <p id="dialogText"></p>
+      <p class="booking-id">Booking ID <strong id="bookingId"></strong></p>
+      <button class="btn btn-coral" id="closeDialog">Done</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
